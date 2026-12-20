@@ -19,10 +19,12 @@ Store permitted GP snapshots, interim and processed data, fitted models and gene
 
 1. Open `notebooks/00_environment_check.ipynb` in Colab. Provide the checkout separately. For a public GitHub repository, run `!git clone https://github.com/YOUR_USERNAME/YOUR_REPOSITORY.git /content/sgp4-thesis` in a Colab cell. For a private repository, upload the authorized checkout or use an approved authentication flow outside the notebook.
 2. In notebook 00 set `PROJECT_ROOT = Path("/content/sgp4-thesis")` or use the actual checkout path. For a Drive run set `MOUNT_DRIVE = True` and `STORAGE_ROOT = Path("/content/drive/MyDrive/SGP4_Thesis")` or use your permitted location. Run all cells and complete the Drive authorization prompt if enabled.
-3. Open `notebooks/01_data_audit.ipynb` in the runtime with the checkout. If it uses a different runtime, repeat notebook 00 setup there. Set the same roots in notebook 01. Run all cells with `INVENTORY_FILE = None` to see the synthetic audit. To review real candidates, create a curated JSON using the [inventory contract](INVENTORY.md), set `INVENTORY_FILE = STORAGE_ROOT / "data/interim/inventory.json"` when using Drive, and rerun the audit. For a local run, use `PROJECT_ROOT` in place of `STORAGE_ROOT`.
+3. Open `notebooks/01_data_audit.ipynb`. Variables are independent in each notebook session. Set its roots and mount flag explicitly, and repeat checkout setup if the runtime cannot see the checkout. Run with `INVENTORY_KIND = "synthetic"` and `INVENTORY_FILE = None` for the synthetic audit. To review the real seed, set `INVENTORY_KIND = "real"` and `INVENTORY_FILE = PROJECT_ROOT / "configs/inventory.brazilian_candidates.json"` in the selection cell. For an edited copy, use its explicit path. See the [inventory contract](INVENTORY.md).
 4. Copy permitted artifacts to Drive and code changes to the Git checkout before the runtime ends. Files directly under `/content` are temporary.
 
 ## Record the environment
+
+The last cell of notebook 01 previews the audit destination. Set `SAVE_AUDIT = True` and rerun that cell to write `audit.json` and `manifest.json` to a new run directory under `<storage-root>/outputs/inventory_audits/<kind>/`.
 
 Use a fresh output directory for each run. Pass actual package names to `build_manifest` so it records installed versions. Use `dependencies=[]` for this standard-library audit. Supply code revision through a Git checkout where possible, record the configuration actually used, and include the files actually read. Use sanitized source and retrieval metadata. Record local modifications or an archive revision in the limitations field if relevant. A missing revision or package version is stored as JSON null.
 

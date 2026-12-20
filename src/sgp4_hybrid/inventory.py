@@ -135,17 +135,22 @@ def _row(row):
                  "eligible candidates require countries, institutions and launch date")
 
 
-def validate_inventory(document):
+def validate_inventory(document, *, expected_kind=None):
     """Raise ValueError on inconsistent records, with candidate context."""
     _require(isinstance(document, dict) and type(document.get("schema_version")) is int
              and document["schema_version"] == 1, "expected inventory schema_version 1")
-    _require(document.get("dataset_kind") in ("synthetic", "real"), "invalid dataset_kind")
+    kind = document.get("dataset_kind")
+    _require(kind in ("synthetic", "real"), "invalid dataset_kind")
+    _require(expected_kind is None or kind == expected_kind,
+             f"expected a {expected_kind} inventory, got {kind}")
     rows = document.get("candidates")
     _require(isinstance(rows, list), "candidates must be a list")
     ids, names = set(), set()
     for index, row in enumerate(rows, start=1):
         try:
             _row(row)
+            _require(row.get("record_kind", "synthetic") == kind,
+                     "record_kind must match dataset_kind")
             catalog_id = row["norad_catalog_id"]
             if catalog_id is not None:
                 _require(catalog_id not in ids, f"duplicate catalog ID {catalog_id}")
@@ -166,10 +171,15 @@ def _unique_keys(pairs):
     return result
 
 
-def load_inventory(path):
+def load_inventory(path, *, expected_kind=None):
     """Read and validate an inventory file."""
-    document = json.loads(Path(path).read_text(encoding="utf-8"), object_pairs_hook=_unique_keys)
-    validate_inventory(document)
+    return parse_inventory(Path(path).read_bytes(), expected_kind=expected_kind)
+
+
+def parse_inventory(data, *, expected_kind=None):
+    """Validate a JSON snapshot read from an inventory file."""
+    document = json.loads(data, object_pairs_hook=_unique_keys)
+    validate_inventory(document, expected_kind=expected_kind)
     return document
 
 

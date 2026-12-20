@@ -1,0 +1,348 @@
+{
+  "schema_version": 1,
+  "dataset_kind": "real",
+  "candidates": [
+    {
+      "record_kind": "real",
+      "aliases": [],
+      "norad_catalog_id": 44885,
+      "international_designator": "2019-093G",
+      "launch_date": "2019-12-20",
+      "countries": [
+        "Brazil"
+      ],
+      "institutions": [
+        "Federal University of Santa Catarina (UFSC)"
+      ],
+      "identity_evidence": [
+        "tracking",
+        "launch"
+      ],
+      "cubesat_evidence": [
+        "mission",
+        "launch"
+      ],
+      "brazilian_role_evidence": [
+        "mission"
+      ],
+      "leo_evidence": [
+        "orbit"
+      ],
+      "comparison_evidence": [],
+      "classification": "brazilian_mission",
+      "verification_status": "verified",
+      "planned_gp_source": "Space-Track GP_History",
+      "coverage": null,
+      "candidate_cohort": "brazilian",
+      "eligibility_status": "pending",
+      "eligibility_reasons": [
+        "Historical GP coverage, record counts, timestamp completeness and storage permissions are unverified."
+      ],
+      "notes": null,
+      "unresolved_questions": [
+        "Confirm product access, observed history and usable coverage before assessing eligibility."
+      ],
+      "mission_name": "FloripaSat-1",
+      "sources": {
+        "mission": {
+          "reference": "https://floripasat.ufsc.br/",
+          "claim": "UFSC describes a Brazilian CubeSat developed by its SpaceLab students.",
+          "status": "verified",
+          "checked_on": "2026-12-20"
+        },
+        "tracking": {
+          "reference": "https://floripasat.ufsc.br/communication-info/",
+          "claim": "UFSC maps the mission to NORAD 44885 and 2019-093G. Its Portuguese tracking page gives altitude about 629 km.",
+          "status": "verified",
+          "checked_on": "2026-12-20"
+        },
+        "launch": {
+          "reference": "https://noticias.ufsc.br/2019/12/ufsc-no-espaco-lancado-primeiro-satelite-da-universidade-o-floripasat-1/",
+          "claim": "UFSC reports the CubeSat launch on 20 December 2019.",
+          "status": "verified",
+          "checked_on": "2026-12-20"
+        },
+        "orbit": {
+          "reference": "https://floripasat.ufsc.br/pt/info-radio-amador/",
+          "claim": "UFSC tracking notes describe the approximate mission altitude of 629 km.",
+          "status": "verified",
+          "checked_on": "2026-12-20"
+        }
+      }
+    },
+    {
+      "record_kind": "real",
+      "aliases": [],
+      "norad_catalog_id": 43786,
+      "international_designator": "2018-099AE",
+      "launch_date": "2018-12-03",
+      "countries": [
+        "Brazil"
+      ],
+      "institutions": [
+        "Aeronautics Institute of Technology (ITA)"
+      ],
+      "identity_evidence": [
+        "catalog",
+        "designator"
+      ],
+      "cubesat_evidence": [
+        "mission"
+      ],
+      "brazilian_role_evidence": [
+        "catalog",
+        "mission"
+      ],
+      "leo_evidence": [
+        "catalog"
+      ],
+      "comparison_evidence": [],
+      "classification": "brazilian_mission",
+      "verification_status": "verified",
+      "planned_gp_source": "Space-Track GP_History",
+      "coverage": null,
+      "candidate_cohort": "brazilian",
+      "eligibility_status": "pending",
+      "eligibility_reasons": [
+        "Historical GP coverage, record counts, timestamp completeness and storage permissions are unverified."
+      ],
+      "notes": null,
+      "unresolved_questions": [
+        "Confirm product access, observed history and usable coverage before assessing eligibility."
+      ],
+      "mission_name": "ITASAT-1",
+      "sources": {
+        "mission": {
+          "reference": "https://www.nanosats.eu/sat/itasat-1",
+          "claim": "Mission database lists the ITA CubeSat and its 3 December 2018 launch.",
+          "status": "verified",
+          "checked_on": "2026-12-20"
+        },
+        "catalog": {
+          "reference": "https://www.satcat.com/sats/43786",
+          "claim": "Catalog gives ITASAT, NORAD 43786, ITA (Brazil), launch date and sun-synchronous orbit.",
+          "status": "verified",
+          "checked_on": "2026-12-20"
+        },
+        "designator": {
+          "reference": "https://files.n2yo.net/satellite/?s=43786",
+          "claim": "Catalog entry maps ITASAT-1 to 43786 and 2018-099AE.",
+          "status": "verified",
+          "checked_on": "2026-12-20"
+        }
+      }
+    },
+    {
+      "record_kind": "real",
+      "aliases": [],
+      "norad_catalog_id": 40024,
+      "international_designator": "2014-033Q",
+      "launch_date": "2014-06-19",
+      "countries": [
+        "Brazil"
+      ],
+      "institutions": [
+        "National Institute for Space Research (INPE)",
+        "Federal University of Santa Maria (UFSM)"
+      ],
+      "identity_evidence": [
+        "catalog"
+      ],
+      "cubesat_evidence": [
+        "mission"
+      ],
+      "brazilian_role_evidence": [
+        "mission"
+      ],
+      "leo_evidence": [
+        "catalog"
+      ],
+      "comparison_evidence": [],
+      "classification": "brazilian_mission",
+      "verification_status": "verified",
+      "planned_gp_source": "Space-Track GP_History",
+      "coverage": null,
+      "candidate_cohort": "brazilian",
+      "eligibility_status": "pending",
+      "eligibility_reasons": [
+        "Historical GP coverage, record counts, timestamp completeness and storage permissions are unverified."
+      ],
+      "notes": null,
+      "unresolved_questions": [
+        "Confirm product access, observed history and usable coverage before assessing eligibility."
+      ],
+      "mission_name": "NanosatC-BR1",
+      "sources": {
+        "mission": {
+          "reference": "https://www.gov.br/inpe/pt-br/programas/nanosatc-br",
+          "claim": "INPE describes the Brazilian CubeSat and development by INPE with UFSM.",
+          "status": "verified",
+          "checked_on": "2026-12-20"
+        },
+        "catalog": {
+          "reference": "https://www.satcat.com/sats/40024",
+          "claim": "Catalog maps the name to 40024 and 2014-033Q, gives 19 June 2014 launch and identifies a sun-synchronous orbit.",
+          "status": "verified",
+          "checked_on": "2026-12-20"
+        }
+      }
+    },
+    {
+      "record_kind": "real",
+      "aliases": [],
+      "norad_catalog_id": null,
+      "international_designator": null,
+      "launch_date": "2021-03-22",
+      "countries": [
+        "Brazil"
+      ],
+      "institutions": [
+        "National Institute for Space Research (INPE)",
+        "Federal University of Santa Maria (UFSM)"
+      ],
+      "identity_evidence": [
+        "registry",
+        "tracking",
+        "other_catalog",
+        "historical_catalog"
+      ],
+      "cubesat_evidence": [
+        "mission"
+      ],
+      "brazilian_role_evidence": [
+        "launch",
+        "mission"
+      ],
+      "leo_evidence": [
+        "mission"
+      ],
+      "comparison_evidence": [],
+      "classification": "disputed",
+      "verification_status": "disputed",
+      "planned_gp_source": "Space-Track GP_History",
+      "coverage": null,
+      "candidate_cohort": "unassigned",
+      "eligibility_status": "pending",
+      "eligibility_reasons": [
+        "Brazilian mission provenance is documented. Catalog identifiers must be reconciled before acquisition."
+      ],
+      "notes": null,
+      "unresolved_questions": [
+        "Resolve the conflict between the Brazilian registry designator and public object mappings. Confirm GP coverage and permissions only after identity is resolved."
+      ],
+      "mission_name": "NanosatC-BR2",
+      "sources": {
+        "mission": {
+          "reference": "https://www.gov.br/inpe/pt-br/programas/nanosatc-br/missoes/nanosatc-br2",
+          "claim": "INPE describes the Brazilian 2U CubeSat and its LEO mission.",
+          "status": "verified",
+          "checked_on": "2026-12-20"
+        },
+        "launch": {
+          "reference": "https://www.gov.br/inpe/pt-br/acesso-a-informacao/transparencia-e-prestacao-de-contas/repositorio-de-arquivos/relatorio-anual-do-termo-de-compromisso-de-gestao-2021.pdf#page=24",
+          "claim": "INPE confirms launch on 22 March 2021 and the INPE–UFSM partnership.",
+          "status": "verified",
+          "checked_on": "2026-12-20"
+        },
+        "registry": {
+          "reference": "https://www.gov.br/aeb/pt-br/servicos/objetos-espaciais-brasileiros",
+          "claim": "Brazilian registry lists 2021-022AP for the mission.",
+          "status": "disputed",
+          "checked_on": "2026-12-20"
+        },
+        "tracking": {
+          "reference": "https://db.satnogs.org/satellite/47950/",
+          "claim": "SatNOGS associates the mission with NORAD 47950.",
+          "status": "disputed",
+          "checked_on": "2026-12-20"
+        },
+        "other_catalog": {
+          "reference": "https://www.satcat.com/sats/48085",
+          "claim": "Catalog identifies 48085 as BEESAT-8. Check the current designator-to-object crosswalk.",
+          "status": "disputed",
+          "checked_on": "2026-12-20"
+        },
+        "historical_catalog": {
+          "reference": "https://planet4589.com/space/papers/space21.pdf#page=73",
+          "claim": "A historical launch table associates 48085 and 2021-022AP with NanosatC-BR2, conflicting with the current catalog name for 48085.",
+          "status": "disputed",
+          "checked_on": "2026-12-20"
+        }
+      }
+    },
+    {
+      "record_kind": "real",
+      "aliases": [
+        "Scintillation Prediction Observations Research Task"
+      ],
+      "norad_catalog_id": 55129,
+      "international_designator": null,
+      "launch_date": "2022-11-26",
+      "countries": [
+        "Brazil",
+        "United States"
+      ],
+      "institutions": [
+        "NASA Marshall Space Flight Center",
+        "National Institute for Space Research (INPE)",
+        "Aeronautics Institute of Technology (ITA)",
+        "Brazilian Space Agency (AEB)"
+      ],
+      "identity_evidence": [
+        "catalog",
+        "deployment"
+      ],
+      "cubesat_evidence": [
+        "mission"
+      ],
+      "brazilian_role_evidence": [
+        "mission",
+        "partners"
+      ],
+      "leo_evidence": [
+        "deployment"
+      ],
+      "comparison_evidence": [],
+      "classification": "brazilian_participation",
+      "verification_status": "verified",
+      "planned_gp_source": "Space-Track GP_History",
+      "coverage": null,
+      "candidate_cohort": "brazilian",
+      "eligibility_status": "pending",
+      "eligibility_reasons": [
+        "Joint mission. Inclusion under the study's Brazilian participation rule and historical GP feasibility are pending."
+      ],
+      "notes": "NASA records launch to the ISS on 26 November and deployment on 29 December 2022. The ISS-associated designator is left unset in this schema, which expects the launch year to match the designator.",
+      "unresolved_questions": [
+        "Confirm the treatment of Brazilian participation with the supervisor. Confirm GP coverage, permissions and publication timestamps."
+      ],
+      "mission_name": "SPORT",
+      "sources": {
+        "mission": {
+          "reference": "https://ntrs.nasa.gov/citations/20170005726",
+          "claim": "NASA describes a 6U CubeSat partnership with INPE and DCTA/ITA.",
+          "status": "verified",
+          "checked_on": "2026-12-20"
+        },
+        "partners": {
+          "reference": "https://www.gov.br/inpe/pt-br/area-conhecimento/engenharia-e-ciencias-espaciais/cgce/tecnologia-espacial/projeto-pequenos-satelites",
+          "claim": "INPE lists AEB, NASA, ITA and INPE among the mission partners.",
+          "status": "verified",
+          "checked_on": "2026-12-20"
+        },
+        "deployment": {
+          "reference": "https://www.nasa.gov/image-article/nasa-cubesat-launch-initiative-deploys-150th-from-space-station/",
+          "claim": "NASA gives 26 November 2022 launch of ELaNa 49 and 29 December 2022 deployment of SPORT from the ISS into low Earth orbit.",
+          "status": "verified",
+          "checked_on": "2026-12-20"
+        },
+        "catalog": {
+          "reference": "https://db.satnogs.org/satellite/VUIJ-4442-3257-2619-1322/",
+          "claim": "SatNOGS identifies SPORT as 55129 and confirms the deployment date.",
+          "status": "verified",
+          "checked_on": "2026-12-20"
+        }
+      }
+    }
+  ]
+}

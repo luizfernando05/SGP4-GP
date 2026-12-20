@@ -13,7 +13,7 @@ Use this log with the [scientific protocol](SCIENTIFIC_PROTOCOL.md) and [impleme
 
 ## Decisions awaiting evidence
 
-The [inventory contract](INVENTORY.md) is implemented with synthetic fixtures. [Provider documentation](GP_DATA.md) establishes the product roles and published request guidance. Account access, actual mission identity, data coverage and storage permissions remain pending.
+The [inventory contract](INVENTORY.md) now includes a dated public candidate seed alongside the separate synthetic fixture. NanosatC-BR2 has a disputed catalog identity. [Provider documentation](GP_DATA.md) and the [pilot plan](GP_HISTORY_PILOT.md) describe the published retrieval guidance. Account access, coverage, per-record publication evidence and storage permissions remain pending.
 
 | Dependency | Decision and evidence needed | Resolve before |
 |---|---|---|

@@ -13,6 +13,8 @@ CelesTrak documents that its CSV/JSON uses OMM names and definitions and may omi
 
 ## Source feasibility from public documentation
 
+See the [Space-Track pilot plan](GP_HISTORY_PILOT.md) for per-record timing checks, preservation and hashing, and how to avoid repeated history downloads.
+
 This review used provider documentation. Account access, orbital samples, per-object date ranges, record counts and timestamp completeness remain pending.
 
 | Topic | Space-Track GP_History | CelesTrak current GP |
