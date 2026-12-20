@@ -7,7 +7,7 @@ Research scaffold for Luiz Fernando da Cunha Silva's master's dissertation. This
 1. Extract the folder on Windows and open it in Codex. Read `docs/GETTING_STARTED.md`.
 2. Run `python -m unittest discover -s tests -v` to check the scaffold.
 3. Work through the prompts in `docs/STARTER_PROMPTS.md` in order, reviewing each deliverable.
-4. Follow the [local and Colab workflow](docs/GETTING_STARTED.md). Notebook 00 verifies the environment. Notebook 01 audits the [satellite inventory](docs/INVENTORY.md) using a synthetic fixture by default.
+4. Follow the [local and Colab workflow](docs/GETTING_STARTED.md). Notebook 00 runs the tests and saves a verification bundle with the synthetic audit and an optional real audit. Notebook 01 supports interactive [inventory review](docs/INVENTORY.md).
 
 ## Repository layout
 

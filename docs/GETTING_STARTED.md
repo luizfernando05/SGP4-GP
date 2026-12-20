@@ -2,52 +2,41 @@
 
 ## Local verification
 
-Open the existing checkout in Codex. From the repository root, use Python 3.10 or later. This phase uses the standard library. The packages in `requirements.txt` are for later orbital and ML stages.
+Open the checkout in Codex and run from the repository root with Python 3.10 or later. The verification uses the standard library. The packages in `requirements.txt` are for later orbital and ML stages.
 
 ```powershell
-python --version
 python -m unittest discover -s tests -v
-```
-
-## GitHub and Drive
-
-Version source, tests, clearly labeled synthetic fixtures, configuration templates, Markdown and notebooks with cleared outputs in Git. Review `git status --short` and `git diff --cached` before committing.
-
-Store permitted GP snapshots, interim and processed data, fitted models and generated reports in Drive. The default logical folders are `data/raw`, `data/interim`, `data/processed`, `models` and `outputs`. Keep credentials in the approved authentication mechanism. Check the terms for each source before using Drive or sharing exports. GitHub and Drive do not synchronize automatically.
-
-## Colab verification and inventory audit
-
-1. Open `notebooks/00_environment_check.ipynb` in Colab. Provide the checkout separately. For a public GitHub repository, run `!git clone https://github.com/YOUR_USERNAME/YOUR_REPOSITORY.git /content/sgp4-thesis` in a Colab cell. For a private repository, upload the authorized checkout or use an approved authentication flow outside the notebook.
-2. In notebook 00 set `PROJECT_ROOT = Path("/content/sgp4-thesis")` or use the actual checkout path. For a Drive run set `MOUNT_DRIVE = True` and `STORAGE_ROOT = Path("/content/drive/MyDrive/SGP4_Thesis")` or use your permitted location. Run all cells and complete the Drive authorization prompt if enabled.
-3. Open `notebooks/01_data_audit.ipynb`. Variables are independent in each notebook session. Set its roots and mount flag explicitly, and repeat checkout setup if the runtime cannot see the checkout. Run with `INVENTORY_KIND = "synthetic"` and `INVENTORY_FILE = None` for the synthetic audit. To review the real seed, set `INVENTORY_KIND = "real"` and `INVENTORY_FILE = PROJECT_ROOT / "configs/inventory.brazilian_candidates.json"` in the selection cell. For an edited copy, use its explicit path. See the [inventory contract](INVENTORY.md).
-4. Copy permitted artifacts to Drive and code changes to the Git checkout before the runtime ends. Files directly under `/content` are temporary.
-
-## Record the environment
-
-The last cell of notebook 01 previews the audit destination. Set `SAVE_AUDIT = True` and rerun that cell to write `audit.json` and `manifest.json` to a new run directory under `<storage-root>/outputs/inventory_audits/<kind>/`.
-
-Use a fresh output directory for each run. Pass actual package names to `build_manifest` so it records installed versions. Use `dependencies=[]` for this standard-library audit. Supply code revision through a Git checkout where possible, record the configuration actually used, and include the files actually read. Use sanitized source and retrieval metadata. Record local modifications or an archive revision in the limitations field if relevant. A missing revision or package version is stored as JSON null.
-
-For an optional synthetic audit manifest, run this from the repository root in PowerShell.
-
-```powershell
 $env:PYTHONPATH = (Resolve-Path src).Path
-@'
-from uuid import uuid4
-from sgp4_hybrid.manifest import build_manifest, write_manifest
-from sgp4_hybrid.paths import project_paths
-
-paths = project_paths()
-source = paths["project_root"] / "tests" / "fixtures" / "inventory.synthetic.json"
-run_id = str(uuid4())
-output = paths["outputs"] / run_id / "manifest.json"
-output.parent.mkdir(parents=True)
-manifest = build_manifest(
-    run_id=run_id, configuration={"dataset_kind": "synthetic"}, inputs=[source],
-    dependencies=[], outputs=[output], warnings=[],
-    limitations=["Synthetic inventory fixture for software verification."],
-)
-write_manifest(output, manifest)
-print(output)
-'@ | python -
+python -c "from sgp4_hybrid.verification import run_verification; p,r=run_verification(); print(p); print(r['status']); raise SystemExit(r['status'] != 'passed')"
 ```
+
+## One notebook for Colab verification
+
+1. Put the current project revision on GitHub, or prepare an authorized source-only checkout archive. Open `notebooks/00_environment_check.ipynb` via Colab's GitHub picker or upload it.
+2. For a public repository, set `PUBLIC_REPO_URL = "https://github.com/OWNER/REPO.git"` in the configuration cell. Colab reuses a matching checkout in the current directory or `/content/sgp4-thesis`, or clones into the default checkout path. If an existing checkout is stale, update it yourself or set `PROJECT_ROOT` to a new clone destination. For a private repository, use your approved GitHub checkout flow or upload and extract an authorized source-only archive to the runtime. Set `PROJECT_ROOT` to that checkout and leave `PUBLIC_REPO_URL` unset. Keep authentication outside the notebook.
+3. Create `My Drive/SGP4_Thesis` or select an existing permitted folder and set `STORAGE_ROOT` to its mounted path. Leave `USE_DRIVE = None` for automatic mounting on Colab. Select **Runtime → Run all** and authorize Drive when Google prompts. For the optional real audit, explicitly set `REAL_INVENTORY = "configs/inventory.brazilian_candidates.json"` before running.
+4. Read the printed run ID, final status and report location. Notebook 01 is available for additional interactive inventory review. It has its own settings and works independently of notebook 00.
+
+Git tracks code, tests, configs, reviewed public candidate metadata and notebooks with cleared outputs. A public GitHub clone uses an unauthenticated URL. A private checkout needs user-authorized access. The checkout under `/content` is temporary and may disappear with the runtime. Store allowed outputs, data and models in persistent Drive storage. GitHub and Drive have separate lifecycles. [Colab FAQ](https://research.google.com/colaboratory/faq.html)
+
+## Reports and completion
+
+The notebook creates a unique directory under `<storage-root>/outputs/verification_runs/<UTC-start-and-UUID>/`. Its files are plain text containing JSON so they can be read through Drive without a notebook runtime.
+
+| File | Contents |
+|---|---|
+| `execution_report.txt` | Terminal status, UTC times, runtime, Git revision, input names and hashes, tests, audits, errors, warnings and relative output paths. Written last. |
+| `test_log.txt` | Test counts and outcome. Raw stdout, stderr, tracebacks and exception messages are omitted from persistent logs. |
+| `run_manifest.txt` | Revision, input SHA-256 hashes, environment and output names. Only selected inventory basenames are recorded. |
+| `synthetic/inventory_audit.txt` | Synthetic audit. |
+| `real/inventory_audit.txt` | Real candidate audit, present when explicitly requested and completed. |
+
+A terminal report can be `passed` or `failed`. Failed or incomplete tests and failed requested audits make the run fail. If the runtime stops or storage fails before the report is published, treat the folder as incomplete. Setup or authorization failures before a writable run directory exists are shown in Colab.
+
+## Read the latest completed run with Codex
+
+1. In Drive, open `SGP4_Thesis/outputs/verification_runs` and copy its folder link. Keep the folder accessible to the Google account connected in Codex. A Colab mount authorizes the runtime and gives it no control over connector permissions.
+2. Send Codex the folder link and ask it to use Google Drive to list all pages of child folders. For each relevant run, list the child files and fetch the metadata and readable text for `execution_report.txt`. Treat a missing or unreadable report as an incomplete or unconfirmed run. Choose the report with the greatest `completed_at_utc`. Include failed reports in that comparison unless you specifically want the latest passing run.
+3. Ask Codex to read the selected run's `run_manifest.txt`, `test_log.txt` and audit files named in the report. Resolve relative paths through Drive folder listings. Compare run IDs, Git revision and input hashes, then summarize tests, errors and inventory findings separately for synthetic and real. If the connector cannot see the folder, supply its Drive link from the connected account or upload the report files to the chat.
+
+The Drive connector lists and reads files. The Colab browser interface provides Run all in an authenticated session. The user can run from that interface and approve account or Drive prompts when needed.
