@@ -17,4 +17,5 @@ outputs/*
 !outputs/.gitkeep
 *.pkl
 *.joblib
-/docs
+/docs/*
+!/docs/*.md
