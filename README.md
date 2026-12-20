@@ -1,22 +1,26 @@
-# Correção residual híbrida do SGP4
+# Hybrid SGP4 residual correction
 
-Base de pesquisa para a dissertação de Luiz Fernando da Cunha Silva. Este repositório é um ponto de partida: não contém dados reais, resultados experimentais nem implementação científica validada.
+Research scaffold for Luiz Fernando da Cunha Silva's master's dissertation. This repository is a starting point: it contains no real GP data, experimental results, or validated scientific implementation.
 
-## Comece aqui
-1. Extraia a pasta no Windows e abra-a no Codex. Leia `docs/GUIA_INICIAL.md`.
-2. No terminal, execute `python -m unittest discover -s tests -v` para verificar a infraestrutura.
-3. Use os prompts de `docs/PROMPTS_INICIAIS.md`, em ordem, revisando cada entrega.
-4. Configure GitHub, Drive e Colab conforme o guia. O notebook 00 é uma verificação de ambiente; ainda não executa experimentos orbitais.
+## Getting started
 
-## Organização
-- `src/sgp4_hybrid/`: código reutilizável; `tests/`: testes; `notebooks/`: execução e análise.
-- `configs/`: parâmetros propostos; `docs/`: protocolo, decisões e prompts.
-- `data/`, `models/`, `outputs/`: dados e artefatos locais, não versionados.
+1. Extract the folder on Windows and open it in Codex. Read `docs/GETTING_STARTED.md`.
+2. Run `python -m unittest discover -s tests -v` to check the scaffold.
+3. Work through the prompts in `docs/STARTER_PROMPTS.md` in order, reviewing each deliverable.
+4. Set up GitHub, Drive, and Colab as described in the guide. Notebook 00 checks the environment; it does not run orbital experiments.
 
-## Princípios
-A referência construída com registro GP posterior mede consistência entre registros GP, não erro absoluto frente à verdade orbital. Seleção de modelos e limiares usa treino/validação, jamais teste; entradas e decisões devem estar disponíveis no instante de previsão. Resultados só serão relatados após implementação e verificação.
+## Repository layout
 
-## Dados GP e início do zero
-O estudo começa do zero: não reutilizar notebooks, dados processados, modelos, resultados ou métricas anteriores do pesquisador. Os PDFs anexados são referências para o escopo. Entrada padrão proposta: GP CSV com nomes de campos OMM, mantendo a opção de adaptar JSON/OMM mediante implementação futura. GP descreve os elementos orbitais; CSV/JSON/OMM são formatos de intercâmbio, e o SGP4 permanece o propagador. Não converter a entrada para TLE.
+- `src/sgp4_hybrid/`: reusable code; `tests/`: tests; `notebooks/`: execution and analysis.
+- `configs/`: proposed parameters; `docs/`: protocol, decisions, and prompts.
+- `data/`, `models/`, `outputs/`: local data and artifacts, excluded from version control.
 
-Consulte `docs/DADOS_GP.md` antes de implementar coleta e leitura. A coleta histórica ainda não está implementada.
+## Scientific principles
+
+A reference derived from a later GP record measures consistency between GP records, not absolute error against orbital truth. Model and threshold selection must use training, validation, or calibration data, never the test set. Inputs and adaptive guardrail decisions must be available at prediction time. Results will be reported only after implementation and verification.
+
+## GP data and a fresh start
+
+The research starts from scratch. Do not request or reuse the researcher's previous notebooks, processed datasets, models, metrics, or results. The attached PDFs provide background on the proposed scope and literature; preserve them as provided. The proposed initial input is GP data in CSV with OMM field names. JSON/OMM support may be added later. GP describes orbital elements; CSV, JSON, and OMM are interchange formats, while SGP4 remains the propagator. Do not require conversion to TLE.
+
+Read `docs/GP_DATA.md` before implementing acquisition or parsing. Historical acquisition has not yet been implemented.

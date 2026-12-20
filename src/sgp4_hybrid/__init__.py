@@ -1,1 +1,1 @@
-"""Infraestrutura inicial; algoritmos científicos ainda não implementados."""
+"""Initial scaffold; scientific algorithms have not yet been implemented."""

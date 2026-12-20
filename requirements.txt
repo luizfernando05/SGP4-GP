@@ -1,4 +1,3 @@
-# Dependências para as próximas etapas; versões exatas devem ser congeladas após validação.
 sgp4
 numpy
 pandas

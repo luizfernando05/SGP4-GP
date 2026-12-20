@@ -1,5 +1,5 @@
 {
-  "status": "proposta_nao_validada",
+  "status": "unvalidated_proposal",
   "horizons_hours": [
     24,
     48,
@@ -8,7 +8,7 @@
   ],
   "random_seed": 42,
   "reference": "future_gp_proxy",
-  "split": "a_definir_sem_vazamento",
+  "split": "to_be_defined_without_leakage",
   "satellites": [],
   "input_format": "gp_csv_omm_keywords"
 }
