@@ -1,0 +1,8 @@
+"""Resolve paths independentemente do diretório corrente."""
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+
+def project_paths(root=ROOT):
+    root = Path(root).resolve()
+    return {name: root / name for name in ("data", "models", "outputs", "configs", "notebooks")}

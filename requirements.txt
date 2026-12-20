@@ -1,0 +1,9 @@
+# Dependências para as próximas etapas; versões exatas devem ser congeladas após validação.
+sgp4
+numpy
+pandas
+scikit-learn
+matplotlib
+pyarrow
+pytest
+jupyter

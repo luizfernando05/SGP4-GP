@@ -1,0 +1,14 @@
+{
+  "status": "proposta_nao_validada",
+  "horizons_hours": [
+    24,
+    48,
+    72,
+    168
+  ],
+  "random_seed": 42,
+  "reference": "future_gp_proxy",
+  "split": "a_definir_sem_vazamento",
+  "satellites": [],
+  "input_format": "gp_csv_omm_keywords"
+}
