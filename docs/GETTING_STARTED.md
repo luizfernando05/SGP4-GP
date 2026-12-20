@@ -40,3 +40,7 @@ A terminal report can be `passed` or `failed`. Failed or incomplete tests and fa
 3. Ask Codex to read the selected run's `run_manifest.txt`, `test_log.txt` and audit files named in the report. Resolve relative paths through Drive folder listings. Compare run IDs, Git revision and input hashes, then summarize tests, errors and inventory findings separately for synthetic and real. If the connector cannot see the folder, supply its Drive link from the connected account or upload the report files to the chat.
 
 The Drive connector lists and reads files. The Colab browser interface provides Run all in an authenticated session. The user can run from that interface and approve account or Drive prompts when needed.
+
+## Inspect an existing GP CSV
+
+Open `notebooks/02_gp_csv_pilot.ipynb` in Colab with the current checkout available in that runtime. Set `PROJECT_ROOT = Path("/content/sgp4-thesis")` or the actual path. Set `MOUNT_DRIVE = True` and `STORAGE_ROOT = Path("/content/drive/MyDrive/SGP4_Thesis")` for authorized Drive storage. Run with the default fictional fixture first. After a permitted download, set `DATASET_KIND = "provider"`, `INPUT_CSV` to the existing raw file, and `ACQUISITION_RECORD` to its sanitized sidecar if available. Output is under `<storage-root>/outputs/gp_csv_pilot/<kind>/<run-id>/`. See the [pilot plan](GP_HISTORY_PILOT.md) before acquisition and the [CSV contract](GP_DATA.md) before changing metadata defaults.

@@ -1,0 +1,2 @@
+# Optional dependency for direct OMM initialization in the GP CSV pilot.
+sgp4==2.25

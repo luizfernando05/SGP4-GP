@@ -13,6 +13,8 @@ Use this log with the [scientific protocol](SCIENTIFIC_PROTOCOL.md) and [impleme
 
 ## Decisions awaiting evidence
 
+FloripaSat-1 is the proposed GP_History pilot. The [pilot plan](GP_HISTORY_PILOT.md) records UFSC's mapping to 44885 and 2019-093G and the secondary catalog's `OBJECT G` label for the same identifiers. Confirm the provider mapping, account access, storage and scope before acquisition. The offline CSV validator has synthetic fixtures and an optional direct OMM initialization check. Treat source-specific omissions, returned timestamp semantics, coverage and eligibility as pending.
+
 The [inventory contract](INVENTORY.md) now includes a dated public candidate seed alongside the separate synthetic fixture. NanosatC-BR2 has a disputed catalog identity. [Provider documentation](GP_DATA.md) and the [pilot plan](GP_HISTORY_PILOT.md) describe the published retrieval guidance. Account access, coverage, per-record publication evidence and storage permissions remain pending.
 
 | Dependency | Decision and evidence needed | Resolve before |

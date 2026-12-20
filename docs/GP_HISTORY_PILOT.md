@@ -1,31 +1,57 @@
-# Space-Track GP_History pilot plan
+# FloripaSat-1 GP_History pilot
 
-Status as of 20 December 2026. The public [Space-Track API documentation](https://www.space-track.org/documentation) describes GP_History for historical element sets and GP for current sets. It lists CSV and JSON as well as OMM XML and KVN. The API guidance lists fewer than 30 requests per minute and 300 per hour. GP_History is listed as a one-time historical retrieval per object with reuse of the saved copy. The documentation points broad requests to annual TLE archives. The study requires a suitable GP CSV route. Ask the provider about that route if the eventual scope exceeds GP_History guidance.
+## Identity and current status
 
-## Keep three timestamps
+The candidate inventory and UFSC tracking page associate FloripaSat-1 with NORAD 44885 and international designator 2019-093G. UFSC reports launch on 20 December 2019. Kayhan Satcat displays the label `OBJECT G` and an unknown object type for those same identifiers, while listing UFSC as the manufacturer. This naming difference does not supply an alternate catalog ID. Before acquisition, compare both identifiers in the signed-in Space-Track catalog. Stop and record the discrepancy if either identifier conflicts. [UFSC tracking](https://floripasat.ufsc.br/communication-info/) · [UFSC launch notice](https://noticias.ufsc.br/2019/12/ufsc-no-espaco-lancado-primeiro-satelite-da-universidade-o-floripasat-1/) · [Kayhan catalog entry](https://www.satcat.com/sats/44885)
 
-| Field | Meaning and handling |
+The Colab inventory audit dated 20 December 2026 covered five real candidates at revision `6ea79c04b61edf824e87da7f5afaa9ecc651c1b3`. FloripaSat-1's identity was marked verified in the inventory. Historical GP coverage, record count and eligibility remain pending.
+
+## Provider documentation checked on 20 December 2026
+
+- Space-Track's public [API rules and retrieval guidance](https://www.space-track.org/documentation#api) list fewer than 30 requests per minute and 300 per hour. Use GP_History for historical element sets. Retain and reuse the result because the product has a one-time history retrieval guideline per object. The broad request guidance points to annual TLE bundles. Consult Space-Track if a larger collection needs a CSV route.
+- The [GP migration FAQ](https://www.space-track.org/documentation#faq) lists CSV, JSON, OMM XML and KVN for GP and GP_History. It identifies `CREATION_DATE` as the field used to distinguish publication to Space-Track. The account's live query rules, field definitions and export behavior still need review. Public documentation does not establish coverage or timestamp completeness for 44885.
+- The [Basic SSA sharing section](https://www.space-track.org/documentation#/odr) describes approval for redistribution of covered Basic SSA data with appropriate citation and calls for attribution in analyses. The [User Agreement](https://www.space-track.org/documentation#userAgreement) controls use of the account and data. Confirm applicability to the exact export, intended Drive storage and any later sharing or connector access. Keep the provider and USSPACECOM attribution with permitted artifacts.
+
+## Timing
+
+| Timestamp | Meaning and handling |
 |---|---|
-| `EPOCH` | Reference time of the GP elements used by the propagator. Store it independently of availability. |
-| `CREATION_DATE` | Space-Track describes it as the publication time of the element set on its service. Check whether the CSV includes the column and whether each row has a populated, valid value. It may be absent. Record missing, blank or invalid values as unknown and retain original text. Confirm time scale and revision behavior for the export. |
-| `retrieved_at_utc` | UTC time the research copy was obtained. Record in the acquisition manifest. This time cannot recover historical availability. |
+| `EPOCH` | Orbital-element reference epoch. The pilot requires UTC metadata, explicitly present or separately documented for this exact product. |
+| `CREATION_DATE` | Publication-related provider timestamp. Missing, blank or malformed values are unknown. A syntactically valid value without an explicit UTC marker is reported as timezone unconfirmed. The raw file retains it for later review. Confirm time scale and revision semantics for the actual export before using timestamps to establish availability. |
+| `retrieved_at_utc` | Time the project obtained the original response. Record it independently in explicit UTC. It documents acquisition provenance. |
 
-Calculate publication field completeness only from observed records. Do not fill missing publication times from epoch, adjacent rows or retrieval time. Use the protocol's separately labeled retrospective design if operational availability cannot be established.
+Do not substitute epoch or retrieval time for missing publication information. Report timestamp completeness for accepted rows in the file, including a separate count of parseable values without a timezone. The scientific protocol governs whether a retrospective or availability-based analysis is feasible.
 
-## One proposed pilot
+## Select one acquisition scope
 
-1. Confirm the signed-in account can access the product and review the applicable agreement, attribution and storage conditions. Check whether controlled Drive storage is permitted or whether another approved persistent location is required. No credentials are needed in the research files.
-2. Propose a single approved catalog ID for the format and timestamp check. FloripaSat-1 (44885) is a candidate because the mission team provides a direct catalog cross-reference. Choose one bounded UTC date interval, for example 30 consecutive days inside a supervisor-approved study window. Record the exact bounds, whether the filter uses epoch or publication, product, CSV format, intended checks and destination before retrieval. Skip the disputed NanosatC-BR2 mapping.
-3. Check the acquisition log and existing files first. If an approved broader export already exists, derive the pilot subset locally from it. Before any bounded pilot download, agree how to reuse it without repeating history requests. If the provider does not authorize a later non-overlapping extension, arrange one approved export covering the planned historical window and select the pilot subset offline.
-4. After access and scope are agreed, retrieve manually once. Preserve the exact original bytes in a new directory such as `<approved-storage-root>/data/raw/space_track/gp_history/<catalog-id>/<acquisition-id>/`. Retain the provider filename or a deterministic name with a mapping in the manifest. Compute SHA-256 before editing, and record byte size, UTC retrieval time, exact filters and bounds, format, agreement or permission reference and required attribution. Keep authenticated URLs, headers and session details out of the log. Store normalized or filtered copies under `data/interim/`.
-5. Inspect the saved copy offline. Check CSV fields, identifiers, units and precision, time scale, epoch range, missing or invalid publication values, duplicate records and apparent revisions. Record counts and observed dates for this scope only. Log exclusion reasons and unresolved fields. This check does not propagate orbits.
+1. Verify the identity in the signed-in catalog, that the account permits a GP_History CSV export, and that the planned persistent location and attribution comply with the applicable terms. Check the ledger and approved storage for a previously acquired copy. Recompute its SHA-256 before reusing it.
+2. Agree on the intended date scope before retrieving. For local inspection, propose `[2020-01-01T00:00:00Z, 2020-01-31T00:00:00Z)` by `EPOCH`, 30 days in the first full month after launch. This interval is a proposal and availability is unknown. An alternative should be chosen for documented mission or study scope.
+3. Prefer one authorized export for this single object's usable study history and select the pilot interval offline from the normalized epoch field. Obtain confirmation for that scope if needed. A bounded download is suitable if it will meet the full need or the provider confirms a later extension. Avoid serial pilot and full-history requests for the same object. Keep the exact product, catalog ID, filter field, timestamp bounds and inclusivity used by the signed-in tool in the acquisition notes.
 
-On Windows, hash the unmodified response using PowerShell:
+## Account and Colab authentication
+
+For this pilot, sign in yourself through the official [Space-Track site](https://www.space-track.org/) and use its supported query/export workflow after the scope and storage conditions are settled. Move the unmodified CSV to authorized storage. Colab uses a separate Google authorization prompt to mount Drive. The inspection notebook needs only local file access.
+
+A future automated acquisition would require the exact account-approved authentication flow from the signed-in documentation. On hosted Colab, credentials could be stored in the Secrets sidebar and granted only to a reviewed acquisition notebook. [Google's Colab secrets API](https://github.com/googlecolab/colabtools/blob/main/google/colab/userdata.py) exposes the configured value to that authorized notebook during execution. A masked interactive prompt is an alternative when permitted. Keep secrets in memory for the session and disable HTTP debug logging. Send credentials only through the provider's approved HTTPS login mechanism. Never put them in URLs, output, source, config, manifests, raw error messages or persisted cookies. No authenticated client is implemented in this phase.
+
+## Preserve and register the raw file
+
+- Store the download in a new path such as `<approved-storage-root>/data/raw/space_track/gp_history/44885/<acquisition-id>/<provider-filename>.csv`. Stage an in-progress transfer separately and publish a completed copy only after the response finishes. Keep existing raw files immutable and retain a ledger keyed by provider, product, object and requested scope.
+- Check transfer completion and response identity before registering. An error page, empty export or truncated response does not establish a successful acquisition. Where available, compare byte count or checksum with provider metadata. Confirm the CSV format, object and intended scope offline. Retain failed attempts separately and consult the provider before repeating a history request.
+- Record the original filename, byte count, SHA-256, UTC completion time, requested scope, attribution and permission reference. Omit authenticated query links, cookies and headers from all persistent artifacts. Use the sanitized sidecar below to link a complete transfer to the inspection. A matching local hash checks file integrity against the recorded digest. Verify the manual metadata separately.
 
 ```powershell
-Get-FileHash -LiteralPath '<approved-storage-root>/data/raw/space_track/gp_history/<catalog-id>/<acquisition-id>/<file>.csv' -Algorithm SHA256
+Get-FileHash -Algorithm SHA256 -LiteralPath '<approved-storage-root>/data/raw/space_track/gp_history/44885/<acquisition-id>/<provider-filename>.csv'
 ```
 
-## Eventual collection
+Set `ACQUISITION_RECORD` in notebook 02 to a JSON file containing:
 
-Freeze candidate identities, date windows, required formats and storage permissions before collecting. Keep a ledger keyed by provider, product, object, filter field and interval with hashes and file locations. Reuse the pilot or broader approved export for overlapping analysis. Seek provider guidance before additional or non-overlapping requests for the same object or before increasing scope. Record coverage and counts from accepted files. Reserve cohort assignment for protocol review and coverage assessment.
+| Key | Value to record from the actual retrieval |
+|---|---|
+| `source_product`, `format`, `norad_cat_id` | `Space-Track GP_History`, `CSV`, `44885` |
+| `scope` | `all_available_history` for an authorized unbounded object history or `epoch_range` for a bounded epoch request |
+| `requested_epoch_start_utc`, `requested_epoch_end_utc` | Explicit UTC timestamps for `epoch_range`, or null for unbounded history |
+| `transfer_status` | `completed` only after a verified complete transfer |
+| `retrieved_at_utc`, `sha256` | Actual explicit UTC completion time and SHA-256 of the original response |
+
+An inspection without a sidecar may validate file structure but reports transfer provenance as unverified. Provider access, retention terms, returned fields, usable date span and publication completeness are all still unknown. No agreement, download or cohort decision has been inferred from the mission identity.

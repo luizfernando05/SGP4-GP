@@ -16,7 +16,8 @@
       ],
       "identity_evidence": [
         "tracking",
-        "launch"
+        "launch",
+        "catalog_label"
       ],
       "cubesat_evidence": [
         "mission",
@@ -38,7 +39,7 @@
       "eligibility_reasons": [
         "Historical GP coverage, record counts, timestamp completeness and storage permissions are unverified."
       ],
-      "notes": null,
+      "notes": "Kayhan Satcat labels 44885 / 2019-093G OBJECT G and lists UFSC. Confirm the provider catalog mapping before the pilot download.",
       "unresolved_questions": [
         "Confirm product access, observed history and usable coverage before assessing eligibility."
       ],
@@ -53,6 +54,12 @@
         "tracking": {
           "reference": "https://floripasat.ufsc.br/communication-info/",
           "claim": "UFSC maps the mission to NORAD 44885 and 2019-093G. Its Portuguese tracking page gives altitude about 629 km.",
+          "status": "verified",
+          "checked_on": "2026-12-20"
+        },
+        "catalog_label": {
+          "reference": "https://www.satcat.com/sats/44885",
+          "claim": "The catalog labels 44885 / 2019-093G OBJECT G and lists UFSC as the manufacturer.",
           "status": "verified",
           "checked_on": "2026-12-20"
         },

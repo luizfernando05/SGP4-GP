@@ -23,4 +23,4 @@ A reference derived from a later GP record measures consistency between GP recor
 
 The research starts from scratch. Do not request or reuse the researcher's previous notebooks, processed datasets, models, metrics, or results. The attached PDFs provide background on the proposed scope and literature; preserve them as provided. The proposed initial input is GP data in CSV with OMM field names. JSON/OMM support may be added later. GP describes orbital elements; CSV, JSON, and OMM are interchange formats, while SGP4 remains the propagator. Do not require conversion to TLE.
 
-Read `docs/GP_DATA.md` before implementing acquisition or parsing. Historical acquisition has not yet been implemented.
+Read the [GP data contract](docs/GP_DATA.md) and [acquisition pilot plan](docs/GP_HISTORY_PILOT.md). Notebook 02 inspects existing GP CSV files offline. Historical acquisition remains a separate manual step.
