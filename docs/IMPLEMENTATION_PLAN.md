@@ -1,6 +1,6 @@
 # Implementation plan
 
-This is a proposal for work starting from scratch. The repository currently provides path utilities, one path test, an example configuration and an environment notebook. The [scientific protocol](SCIENTIFIC_PROTOCOL.md) defines the comparisons. The [decision log](DECISIONS.md) records dependencies.
+The offline Phase 1 scaffold includes configurable paths, a run manifest, a validated inventory schema, synthetic fixtures and two notebooks. The [scientific protocol](SCIENTIFIC_PROTOCOL.md) defines the comparisons. The [decision log](DECISIONS.md) records remaining dependencies.
 
 ## Lightweight architecture
 

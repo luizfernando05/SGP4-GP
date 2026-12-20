@@ -1,35 +1,51 @@
-# Getting started: Windows, Codex, GitHub, Drive, and Colab
+# Getting started on Windows and Colab
 
-## 1. Prepare the local folder
+## Local verification
 
-Extract the ZIP into a working folder, for example `C:\Projects\sgp4-thesis`. Open the extracted folder containing `README.md` as a project in Codex in the ChatGPT app. Provide the three PDFs to Codex in the project or specify their locations, without publishing them to Git without authorization. Research and experiments will start from scratch; previous notebooks and results are not needed.
-
-## 2. GitHub
-
-Create an empty repository, preferably private. In PowerShell in the project folder, with Git installed:
+Open the existing checkout in Codex. From the repository root, use Python 3.10 or later. This phase uses the standard library. The packages in `requirements.txt` are for later orbital and ML stages.
 
 ```powershell
-git init
-git branch -M main
-git add .
-git status
-git commit -m "Initial research project scaffold"
-git remote add origin https://github.com/YOUR_USERNAME/YOUR_REPOSITORY.git
-git push -u origin main
+python --version
+python -m unittest discover -s tests -v
 ```
 
-Review `git status` and staged content before committing; do not add data or secrets. Configure GitHub authentication for your environment. A private repository does not replace a review of data rights.
+## GitHub and Drive
 
-## 3. Google Drive
+Version source, tests, clearly labeled synthetic fixtures, configuration templates, Markdown and notebooks with cleared outputs in Git. Review `git status --short` and `git diff --cached` before committing.
 
-Create `My Drive/SGP4_Thesis/` with `data/raw`, `data/interim`, `data/processed`, `outputs`, and `models` subfolders. The repository holds code and configurations without secrets; Drive holds data and results. Creating these folders is a manual step or a separate task for an authorized connector; this package does not create them automatically. Back up files and record provenance. Drive files do not automatically sync to Git.
+Store permitted GP snapshots, interim and processed data, fitted models and generated reports in Drive. The default logical folders are `data/raw`, `data/interim`, `data/processed`, `models` and `outputs`. Keep credentials in the approved authentication mechanism. Check the terms for each source before using Drive or sharing exports. GitHub and Drive do not synchronize automatically.
 
-## 4. Run in Colab
+## Colab verification and inventory audit
 
-Open `notebooks/00_environment_check.ipynb` in Colab from GitHub or upload it. Run the cells in order. The notebook mounts Drive, clones the repository into `/content/sgp4-thesis`, and installs dependencies when requested. Set `REPO_URL` to your repository. The example clone works directly for a public repository. For a private repository, use secure authentication available in Colab or upload the code manually; never place a token in a URL, cell, or output.
+1. Open `notebooks/00_environment_check.ipynb` in Colab. Provide the checkout separately. For a public GitHub repository, run `!git clone https://github.com/YOUR_USERNAME/YOUR_REPOSITORY.git /content/sgp4-thesis` in a Colab cell. For a private repository, upload the authorized checkout or use an approved authentication flow outside the notebook.
+2. In notebook 00 set `PROJECT_ROOT = Path("/content/sgp4-thesis")` or use the actual checkout path. For a Drive run set `MOUNT_DRIVE = True` and `STORAGE_ROOT = Path("/content/drive/MyDrive/SGP4_Thesis")` or use your permitted location. Run all cells and complete the Drive authorization prompt if enabled.
+3. Open `notebooks/01_data_audit.ipynb` in the runtime with the checkout. If it uses a different runtime, repeat notebook 00 setup there. Set the same roots in notebook 01. Run all cells with `INVENTORY_FILE = None` to see the synthetic audit. To review real candidates, create a curated JSON using the [inventory contract](INVENTORY.md), set `INVENTORY_FILE = STORAGE_ROOT / "data/interim/inventory.json"` when using Drive, and rerun the audit. For a local run, use `PROJECT_ROOT` in place of `STORAGE_ROOT`.
+4. Copy permitted artifacts to Drive and code changes to the Git checkout before the runtime ends. Files directly under `/content` are temporary.
 
-The Colab runtime is temporary: changes under `/content` can be lost. Save outputs under `/content/drive/MyDrive/SGP4_Thesis/outputs` and bring code changes back to the local repository before committing. Drive and GitHub do not sync automatically. Free-tier availability and capacity vary; do not assume a GPU.
+## Record the environment
 
-## 5. Working routine
+Use a fresh output directory for each run. Pass actual package names to `build_manifest` so it records installed versions. Use `dependencies=[]` for this standard-library audit. Supply code revision through a Git checkout where possible, record the configuration actually used, and include the files actually read. Use sanitized source and retrieval metadata. Record local modifications or an archive revision in the limitations field if relevant. A missing revision or package version is stored as JSON null.
 
-In Codex, apply one prompt at a time; inspect changes and tests, then commit after each approved stage. Run experiments in Colab, save outputs and metadata to Drive, and record only authorized configurations, code, and summaries in the repository.
+For an optional synthetic audit manifest, run this from the repository root in PowerShell.
+
+```powershell
+$env:PYTHONPATH = (Resolve-Path src).Path
+@'
+from uuid import uuid4
+from sgp4_hybrid.manifest import build_manifest, write_manifest
+from sgp4_hybrid.paths import project_paths
+
+paths = project_paths()
+source = paths["project_root"] / "tests" / "fixtures" / "inventory.synthetic.json"
+run_id = str(uuid4())
+output = paths["outputs"] / run_id / "manifest.json"
+output.parent.mkdir(parents=True)
+manifest = build_manifest(
+    run_id=run_id, configuration={"dataset_kind": "synthetic"}, inputs=[source],
+    dependencies=[], outputs=[output], warnings=[],
+    limitations=["Synthetic inventory fixture for software verification."],
+)
+write_manifest(output, manifest)
+print(output)
+'@ | python -
+```

@@ -4,6 +4,12 @@ __pycache__/
 .env
 .env.*
 !.env.example
+credentials/
+secrets/
+*.pem
+*.key
+*.credentials.json
+/.pytest_cache/
 .ipynb_checkpoints/
 data/raw/*
 !data/raw/.gitkeep

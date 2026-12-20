@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "dataset_kind": "synthetic",
+  "candidates": [
+    {
+      "norad_catalog_id": 987654321,
+      "international_designator": "2024-001A",
+      "countries": [
+        "Brazil"
+      ],
+      "institutions": [
+        "Synthetic Institution A"
+      ],
+      "aliases": [
+        "Synthetic BR Alpha"
+      ],
+      "identity_evidence": [
+        "fixture"
+      ],
+      "cubesat_evidence": [
+        "fixture"
+      ],
+      "brazilian_role_evidence": [
+        "fixture"
+      ],
+      "leo_evidence": [],
+      "comparison_evidence": [],
+      "launch_date": "2024-01-01",
+      "sources": {
+        "fixture": {
+          "reference": "Synthetic fixture only",
+          "claim": "Fictional identity, mission role and classification for software tests.",
+          "status": "verified",
+          "checked_on": "2025-01-01"
+        }
+      },
+      "verification_status": "verified",
+      "planned_gp_source": "Space-Track GP_History",
+      "coverage": null,
+      "candidate_cohort": "brazilian",
+      "eligibility_status": "pending",
+      "eligibility_reasons": [
+        "Synthetic example for inventory validation only."
+      ],
+      "notes": "Fictional example. Do not query or use as a research object.",
+      "unresolved_questions": [
+        "No real evidence is represented."
+      ],
+      "mission_name": "Synthetic Brazilian Mission",
+      "classification": "brazilian_mission"
+    },
+    {
+      "norad_catalog_id": null,
+      "international_designator": null,
+      "countries": [
+        "Synthetic Country"
+      ],
+      "institutions": [
+        "Synthetic Institution B"
+      ],
+      "aliases": [],
+      "identity_evidence": [],
+      "cubesat_evidence": [],
+      "brazilian_role_evidence": [
+        "fixture"
+      ],
+      "leo_evidence": [],
+      "comparison_evidence": [],
+      "launch_date": null,
+      "sources": {
+        "fixture": {
+          "reference": "Synthetic fixture only",
+          "claim": "Fictional identity, mission role and classification for software tests.",
+          "status": "verified",
+          "checked_on": "2025-01-01"
+        }
+      },
+      "verification_status": "partial",
+      "planned_gp_source": null,
+      "coverage": null,
+      "candidate_cohort": "international",
+      "eligibility_status": "pending",
+      "eligibility_reasons": [
+        "Synthetic example for inventory validation only."
+      ],
+      "notes": "Fictional example. Do not query or use as a research object.",
+      "unresolved_questions": [
+        "No real evidence is represented."
+      ],
+      "mission_name": "Synthetic International Mission",
+      "classification": "international"
+    },
+    {
+      "norad_catalog_id": null,
+      "international_designator": null,
+      "countries": [],
+      "institutions": [],
+      "aliases": [],
+      "identity_evidence": [],
+      "cubesat_evidence": [],
+      "brazilian_role_evidence": [],
+      "leo_evidence": [],
+      "comparison_evidence": [],
+      "launch_date": null,
+      "sources": {},
+      "verification_status": "disputed",
+      "planned_gp_source": null,
+      "coverage": null,
+      "candidate_cohort": "unassigned",
+      "eligibility_status": "excluded",
+      "eligibility_reasons": [
+        "Fictional conflicting mission classification."
+      ],
+      "notes": "Fictional example. Do not query or use as a research object.",
+      "unresolved_questions": [
+        "No real evidence is represented."
+      ],
+      "mission_name": "Synthetic Unresolved Mission",
+      "classification": "disputed"
+    }
+  ]
+}

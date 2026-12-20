@@ -13,6 +13,8 @@ Use this log with the [scientific protocol](SCIENTIFIC_PROTOCOL.md) and [impleme
 
 ## Decisions awaiting evidence
 
+The [inventory contract](INVENTORY.md) is implemented with synthetic fixtures. [Provider documentation](GP_DATA.md) establishes the product roles and published request guidance. Account access, actual mission identity, data coverage and storage permissions remain pending.
+
 | Dependency | Decision and evidence needed | Resolve before |
 |---|---|---|
 | Source access | Investigate Space-Track GP_History for history and CelesTrak GP for format and current coverage. Record product terms, account access, storage permissions, query limits and publication semantics in [GP data notes](GP_DATA.md). | Acquisition |

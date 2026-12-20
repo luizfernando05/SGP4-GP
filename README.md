@@ -7,7 +7,7 @@ Research scaffold for Luiz Fernando da Cunha Silva's master's dissertation. This
 1. Extract the folder on Windows and open it in Codex. Read `docs/GETTING_STARTED.md`.
 2. Run `python -m unittest discover -s tests -v` to check the scaffold.
 3. Work through the prompts in `docs/STARTER_PROMPTS.md` in order, reviewing each deliverable.
-4. Set up GitHub, Drive, and Colab as described in the guide. Notebook 00 checks the environment; it does not run orbital experiments.
+4. Follow the [local and Colab workflow](docs/GETTING_STARTED.md). Notebook 00 verifies the environment. Notebook 01 audits the [satellite inventory](docs/INVENTORY.md) using a synthetic fixture by default.
 
 ## Repository layout
 
